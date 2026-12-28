@@ -1,0 +1,21 @@
+# Application data
+tickets.json
+tickets.tmp
+tickets.backup.json
+tickets.original.json
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE configuration
+.idea/
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db
