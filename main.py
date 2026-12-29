@@ -111,16 +111,17 @@ def save_tickets(tickets):
         cleanup_temp_file()
         return False
 
-    try:
-        dir_fd = os.open(".", os.O_RDONLY | os.O_DIRECTORY)
-
+    if os.name == "posix":
         try:
-            os.fsync(dir_fd)
-        finally:
-            os.close(dir_fd)
+            dir_fd = os.open(".", os.O_RDONLY | os.O_DIRECTORY)
 
-    except OSError as e:
-        print(f"Ostrzeżenie: błąd synchronizacji katalogu: {e}")
+            try:
+                os.fsync(dir_fd)
+            finally:
+                os.close(dir_fd)
+
+        except OSError as e:
+            print(f"Ostrzeżenie: błąd synchronizacji katalogu: {e}")
 
     return True
 
